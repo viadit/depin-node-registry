@@ -1,33 +1,51 @@
-# Render.com blueprint — one-click deploy of the full stack.
 services:
   - type: web
     name: depin-registry-backend
     runtime: docker
     rootDir: backend
     plan: free
+
     envVars:
       - key: JWT_SECRET
         generateValue: true
+
       - key: DB_URL
-        value: jdbc:postgresql://depin-db:5432/depin
+        sync: false
+
       - key: DB_USER
-        value: depin
+        fromDatabase:
+          name: depin-db
+          property: user
+
       - key: DB_PASSWORD
         fromDatabase:
           name: depin-db
           property: password
+
       - key: DB_DRIVER
         value: org.postgresql.Driver
+
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+
       - key: CORS_ORIGINS
         value: https://depin-registry-frontend.onrender.com
 
   - type: web
     name: depin-registry-frontend
-    runtime: docker
+    runtime: static
     rootDir: frontend
-    plan: free
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+
+    envVars:
+      - key: VITE_API_URL
+        value: https://depin-registry-backend.onrender.com
+
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
 
 databases:
   - name: depin-db
