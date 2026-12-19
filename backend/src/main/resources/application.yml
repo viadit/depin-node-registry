@@ -1,0 +1,46 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: depin-node-registry
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:depin;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+jwt:
+  # Override with JWT_SECRET env var in production. Minimum 32 bytes for HS256.
+  secret: ${JWT_SECRET:change-me-in-production-this-is-a-dev-only-secret-key-0123456789abcdef}
+  ttl-minutes: 120
+
+reputation:
+  recompute-interval-ms: 300000
+  anchor-interval-ms: 900000
+  weights:
+    uptime: 0.40
+    latency: 0.25
+    bandwidth: 0.20
+    longevity: 0.15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
