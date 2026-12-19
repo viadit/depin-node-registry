@@ -1,0 +1,13 @@
+
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.local
+
+# macOS
+.DS_Store

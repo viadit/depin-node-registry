@@ -15,7 +15,7 @@ import java.util.Random;
  * Disabled in the "prod" profile.
  */
 @Component
-@Profile("!prod")
+@Profile("!prod | demo-seed")
 public class DemoDataSeeder implements CommandLineRunner {
 
     private final VpnNodeRepository nodeRepository;
